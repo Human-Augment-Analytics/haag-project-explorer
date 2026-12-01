@@ -91,9 +91,11 @@ file now fails the build instead of breaking the page for visitors.
 
 ## Notes
 
-- **`embed-resize.js` is gone on purpose** — it existed only to resize
-  the site inside the old WordPress iframe, and WordPress is no longer
-  in the picture.
+- **`embed-resize.js` is still needed.** The GT WordPress page embeds this
+  site in an iframe, and the script reports the page height to the parent
+  (`haag-embed-height`) so the frame fits the content. It lives in
+  `public/` and `app/layout.jsx` loads it on every page. It does nothing
+  when the site is not inside a frame.
 - **The feature-flag preview toggle is gone.** The old
   `feature-flags.js` / `feature-toggle.js` let editors preview hidden
   sections; what a normal visitor saw is unchanged — those sections

@@ -1,3 +1,6 @@
+import Script from 'next/script';
+import { withBase } from '../lib/links';
+
 export const metadata = {
   title: 'Human-Augmented Analytics Group | Georgia Tech',
 };
@@ -13,7 +16,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script src={withBase('/embed-resize.js')} strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
