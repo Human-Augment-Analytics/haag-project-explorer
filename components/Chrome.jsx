@@ -13,6 +13,7 @@ import { gtLink } from '../lib/gt-links';
 export function UtilityBar({ links = ['Georgia Institute of Technology', 'GT Directory', 'Campus Map'] }) {
   return (
     <div className="gt-utility">
+      <a className="skip-link" href="#main">Skip to main content</a>
       {links.map((label) => (
         <a key={label} href={gtLink(label)}>{label}</a>
       ))}

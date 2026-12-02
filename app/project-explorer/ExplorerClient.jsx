@@ -44,6 +44,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
   const modalRef = useRef(null);
   const cardRef = useRef(null);
   const triggerRef = useRef(null);
+  const closeRef = useRef(null);
 
   const faculties = [...new Set(liveProjects.flatMap((p) => p.faculty))].sort();
 
@@ -73,6 +74,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
 
   function closeModal() {
     setOpenProject(null);
+    if (triggerRef.current && triggerRef.current.isConnected) triggerRef.current.focus();
   }
 
   function toggleTagSelection(tag) {
@@ -101,6 +103,11 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
     card.style.marginTop = top + 'px';
   }, [openProject]);
 
+  // Move focus into the dialog so keyboard and screen-reader users land in it.
+  useEffect(() => {
+    if (openProject && closeRef.current) closeRef.current.focus();
+  }, [openProject]);
+
   useEffect(() => {
     if (!openProject) return;
     const onKey = (event) => {
@@ -111,7 +118,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
   }, [openProject]);
 
   const filterBtn = (active, onClick, label, key) => (
-    <button key={key} type="button" className={`filter-item ${active ? 'active' : ''}`} onClick={onClick}>
+    <button key={key} type="button" className={`filter-item ${active ? 'active' : ''}`} aria-pressed={active} onClick={onClick}>
       {label}
     </button>
   );
@@ -198,7 +205,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
             {filtered.length === 0 ? (
               <div className="empty-state">
                 <strong>No public projects match your search yet.</strong>
-                <div>Try another keyword or tag.</div>
+                <div>Try changing the filters.</div>
               </div>
             ) : (
               filtered.map((project) => (
@@ -240,7 +247,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
           }}
         >
           <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" ref={cardRef}>
-            <button className="modal-close" type="button" aria-label="Close popup" onClick={closeModal}>
+            <button className="modal-close" type="button" aria-label="Close popup" ref={closeRef} onClick={closeModal}>
               ×
             </button>
             <div id="modal-content">

@@ -13,6 +13,7 @@ export default function HomePage() {
     <>
       <UtilityBar />
       <Nav current="home" />
+      <main id="main">
 
       <div className="hero">
         <div className="hero-inner">
@@ -181,6 +182,7 @@ export default function HomePage() {
         </div>
       </div>
 
+      </main>
       <FooterA />
     </>
   );

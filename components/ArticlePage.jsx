@@ -14,6 +14,7 @@ export default function ArticlePage({ data, navCurrent, breadcrumb }) {
       <Masthead eyebrow={masthead.eyebrow} title={masthead.title} sub={masthead.sub} />
       <Nav current={navCurrent} />
       <Breadcrumb here={breadcrumb} />
+      <main id="main">
       <div className="article-grid">
         <div>
           <MainBlocks blocks={main} />
@@ -22,6 +23,7 @@ export default function ArticlePage({ data, navCurrent, breadcrumb }) {
           <SidebarBlocks blocks={sidebar} />
         </div>
       </div>
+      </main>
       <FooterA />
     </>
   );

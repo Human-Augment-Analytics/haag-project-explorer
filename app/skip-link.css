@@ -1,0 +1,2 @@
+.skip-link { position: absolute; left: 8px; top: -48px; padding: 8px 14px; background: var(--navy); color: #fff; font-weight: 700; z-index: 100; }
+.skip-link:focus { top: 8px; }

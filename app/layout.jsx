@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import { withBase } from '../lib/links';
+import './skip-link.css';
 
 export const metadata = {
   title: 'Human-Augmented Analytics Group | Georgia Tech',

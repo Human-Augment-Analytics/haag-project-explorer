@@ -42,6 +42,7 @@ export default function RecruitmentPage() {
       />
       <Nav current="recruitment" variant="B" />
       <Breadcrumb here="Recruitment Status" />
+      <main id="main">
       <div className="wrap">
         <div className="grid">
           <div>
@@ -150,6 +151,7 @@ export default function RecruitmentPage() {
           </div>
         </div>
       </div>
+      </main>
       <FooterB />
     </>
   );

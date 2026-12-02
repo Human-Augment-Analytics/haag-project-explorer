@@ -21,7 +21,7 @@ export default function ProjectExplorerPage() {
       />
       <Nav current="explorer" variant="B" />
       <Breadcrumb here="Project Explorer" />
-      <main className="page">
+      <main id="main" className="page">
         <h2 className="page-title">Project Directory</h2>
         <p className="page-desc">
           Filter by faculty, recruitment, status, and categories to explore the research conducted
