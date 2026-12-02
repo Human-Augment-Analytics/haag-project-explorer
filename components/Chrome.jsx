@@ -1,4 +1,5 @@
 import { withBase } from '../lib/links';
+import { gtLink } from '../lib/gt-links';
 // Shared site chrome, ported 1:1 from the original pages' markup.
 // Two families exist on the current site:
 //   Variant A (most pages): 3-link utility bar, nav order Home/Faculty/PhD/
@@ -13,7 +14,7 @@ export function UtilityBar({ links = ['Georgia Institute of Technology', 'GT Dir
   return (
     <div className="gt-utility">
       {links.map((label) => (
-        <a key={label} href="#">{label}</a>
+        <a key={label} href={gtLink(label)}>{label}</a>
       ))}
     </div>
   );
@@ -93,18 +94,18 @@ export function FooterA() {
         <div>
           <h4>General</h4>
           <ul>
-            <li><a href="#">Directory</a></li>
-            <li><a href="#">Employment</a></li>
-            <li><a href="#">Emergency Information</a></li>
-            <li><a href="#">Accessibility</a></li>
+            <li><a href={gtLink('Directory')}>Directory</a></li>
+            <li><a href={gtLink('Employment')}>Employment</a></li>
+            <li><a href={gtLink('Emergency Information')}>Emergency Information</a></li>
+            <li><a href={gtLink('Accessibility')}>Accessibility</a></li>
           </ul>
         </div>
         <div>
           <h4>Legal &amp; Privacy</h4>
           <ul>
-            <li><a href="#">Legal &amp; Privacy Information</a></li>
-            <li><a href="#">Human Trafficking Notice</a></li>
-            <li><a href="#">Title IX / Sexual Misconduct</a></li>
+            <li><a href={gtLink('Legal & Privacy Information')}>Legal &amp; Privacy Information</a></li>
+            <li><a href={gtLink('Human Trafficking Notice')}>Human Trafficking Notice</a></li>
+            <li><a href={gtLink('Title IX / Sexual Misconduct')}>Title IX / Sexual Misconduct</a></li>
           </ul>
         </div>
         <div>
@@ -138,16 +139,16 @@ export function FooterB() {
         <div>
           <h4>General</h4>
           <ul>
-            <li><a href="#">Directory</a></li>
-            <li><a href="#">Employment</a></li>
-            <li><a href="#">Emergency Information</a></li>
+            <li><a href={gtLink('Directory')}>Directory</a></li>
+            <li><a href={gtLink('Employment')}>Employment</a></li>
+            <li><a href={gtLink('Emergency Information')}>Emergency Information</a></li>
           </ul>
         </div>
         <div>
           <h4>HAAG</h4>
           <ul>
-            <li><a href="#">About HAAG</a></li>
-            <li><a href="#">Programs</a></li>
+            <li><a href={withBase('/')}>About HAAG</a></li>
+            <li><a href={withBase('/phd-postdoc')}>Programs</a></li>
             <li><a href={withBase('/recruitment')}>Recruitment Status</a></li>
           </ul>
         </div>

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "test": "node scripts/validate.js && node scripts/validate-content.mjs && node --test scripts/test-sanitize.mjs scripts/test-projects.mjs"
+    "test": "node scripts/validate.js && node scripts/validate-content.mjs && node --test scripts/test-sanitize.mjs scripts/test-projects.mjs scripts/test-gt-links.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
