@@ -79,7 +79,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
 
   function toggleTagSelection(tag) {
     setSelectedTags((prev) => toggleIn(prev, tag));
-    setOpenProject(null);
+    closeModal();
   }
 
   // Replicates the original openModal() positioning: the modal spans the full
