@@ -2,10 +2,13 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { parse: parseYaml } = require("yaml");
 
 const root = path.resolve(__dirname, "..");
 const projectsDir = path.join(root, "projects");
 const manifestPath = path.join(projectsDir, "manifest.json");
+const projectStatuses = require(path.join(root, "lib", "project-statuses.json"));
+const allowedProjectStatuses = new Set(projectStatuses);
 
 function fail(message) {
   console.error(`✗ ${message}`);
@@ -53,6 +56,16 @@ for (const filename of manifest.projects) {
 const dirFiles = fs.readdirSync(projectsDir).filter((name) => name.endsWith(".yml"));
 for (const filename of dirFiles) {
   if (!listed.has(filename)) fail(`project file is not listed in manifest: ${filename}`);
+
+  const projectPath = path.join(projectsDir, filename);
+  try {
+    const project = parseYaml(fs.readFileSync(projectPath, "utf8"));
+    if (!project || !allowedProjectStatuses.has(project.status)) {
+      fail(`${filename} has invalid status "${project?.status ?? ""}"; allowed values: ${projectStatuses.join(" | ")}`);
+    }
+  } catch (error) {
+    fail(`${filename} is not valid YAML: ${error.message}`);
+  }
 }
 
 // Ensure no unedited placeholder link values exist in project files
