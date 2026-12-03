@@ -18,6 +18,7 @@ import {
   overlayProjectStatuses,
   PROJECT_STATUSES,
 } from '../../lib/project-statuses';
+import { FOCUSABLE_SELECTOR, trapTabTarget } from '../../lib/focus-trap';
 
 function DetailGroup({ title, items }) {
   if (!items.length) return null;
@@ -111,7 +112,17 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
   useEffect(() => {
     if (!openProject) return;
     const onKey = (event) => {
-      if (event.key === 'Escape') closeModal();
+      if (event.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      if (event.key !== 'Tab' || !cardRef.current) return;
+      const items = [...cardRef.current.querySelectorAll(FOCUSABLE_SELECTOR)];
+      const target = trapTabTarget(items.length, items.indexOf(document.activeElement), event.shiftKey);
+      if (target !== null) {
+        event.preventDefault();
+        items[target].focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
