@@ -46,10 +46,23 @@ test('drops script-like elements together with their content', () => {
 });
 
 test('handles unclosed tags without throwing or leaking partial markup', () => {
-  assert.equal(sanitizeHtml('<p>hello <strong>world'), '<p>hello <strong>world');
+  assert.equal(sanitizeHtml('<p>hello <strong>world'), '<p>hello <strong>world</strong></p>');
   assert.equal(sanitizeHtml('before <a href="/x'), 'before ');
   assert.equal(sanitizeHtml('1 < 2 and <b>bold</b>'), '1 &lt; 2 and <b>bold</b>');
   assert.equal(sanitizeHtml('<!-- note --><p>ok</p>'), '<p>ok</p>');
+});
+
+test('an unterminated tail cannot start a live tag', () => {
+  const out = sanitizeHtml('note <<img src=x onerror=alert(1)');
+  assert.equal(out, 'note &lt;&lt;img src=x onerror=alert(1)');
+  assert.ok(!/<img/i.test(out));
+});
+
+test('allowed tags are balanced: stray closers dropped, open ones closed', () => {
+  assert.equal(sanitizeHtml('a</strong>b</p>'), 'ab');
+  assert.equal(sanitizeHtml('<a href="/x">link <em>it'), '<a href="/x">link <em>it</em></a>');
+  assert.equal(sanitizeHtml('<p>one<br>two</p>'), '<p>one<br>two</p>');
+  assert.equal(sanitizeHtml('<ul><li>a</ul>'), '<ul><li>a</li></ul>');
 });
 
 test('isSafeHref rejects control-character and backslash tricks', () => {

@@ -27,7 +27,11 @@ make check      # validate data files — run before any PR
   Projects live in `projects/*.yml` (listed in `projects/manifest.json`),
   people in `people.yml`, recruitment in `recruitment.yml` and
   `recruitment-status/*.yml`. Edit the data file; do not hardcode text in
-  components. `lib/data.js` reads all of it at build time.
+  components. `lib/data.js` reads all of it at build time. The program
+  pages may instead come from the HAAG Directory at build time through
+  `lib/page-content.js`, and always fall back to the committed file. Keep it
+  build-time only, keep `node:http(s)` rather than `fetch`, and never let a
+  directory problem fail the build.
 - **The site is a static export** (`output: 'export'` in `next.config.mjs`).
   No server code, no API routes, no runtime fetching. If a change needs a
   server, it does not belong in this repo.

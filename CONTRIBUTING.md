@@ -52,10 +52,25 @@ make check      # validate the data files (projects, people, content)
 ### Edit page text
 
 - **Program pages** (`/faculty-affiliates`, `/phd-postdoc`,
-  `/data-science-research`): edit `content/<page>.json`. The file must
-  validate against `content/blocks.schema.json` — `make check` enforces this.
-  A content editor tool is planned and will replace this process later; these
-  are the current steps.
+  `/data-science-research`): the committed text is `content/<page>.json`. It
+  must validate against `content/blocks.schema.json`; `make check` enforces
+  this.
+- **On the live site** these pages show the version published in the
+  directory's Pages tab, because the build has `HAAG_DIRECTORY_URL` set (the VM
+  points it at the prod directory on the same machine). The build uses
+  `content/<page>.json` instead when the setting is absent, the page is
+  unpublished (404), or the directory is down, takes over 3.5 s, or sends
+  invalid content. A missing header field or an empty column keeps the
+  committed version of that part.
+- **GitHub Pages builds, and local builds without `HAAG_DIRECTORY_URL`,** show the
+  committed files.
+- **Once a page is published** in the directory, editing `content/<page>.json`
+  no longer changes it on the live site: edit it in the Pages tab instead. A
+  publish or unpublish shows after the next VM build, which the directory's
+  rebuild request starts within a few minutes (or the 03:30 nightly rebuild).
+- **Build log:** one `[pages]` line per page says which source it used and why.
+- **Try it** on campus or the VPN with
+  `HAAG_DIRECTORY_URL=https://directory.haag.cc.gatech.edu npm run build`.
 - **All other pages:** the text is in the page component,
   `app/<route>/page.jsx` (the home page is `app/page.jsx`).
 - **Code change:** no for the three program pages, yes for the rest.
