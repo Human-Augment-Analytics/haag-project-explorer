@@ -1,12 +1,12 @@
 import './page.css';
 import ArticlePage from '../../components/ArticlePage';
-import { getContentPage } from '../../lib/data';
+import { loadContentPage } from '../../lib/page-content';
 
 export const metadata = {
   title: 'Faculty Affiliates (FATE) | Human-Augmented Analytics Group',
 };
 
-export default function FacultyAffiliatesPage() {
-  const data = getContentPage('faculty-affiliates');
+export default async function FacultyAffiliatesPage() {
+  const data = await loadContentPage('faculty-affiliates');
   return <ArticlePage data={data} navCurrent="faculty" breadcrumb="Faculty Affiliates" />;
 }
