@@ -4,15 +4,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Ajv2020 from 'ajv/dist/2020.js';
+import { pageContentErrors } from '../lib/content-schema.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = path.join(root, 'content');
-const schemaPath = path.join(contentDir, 'blocks.schema.json');
-
-const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-const validate = ajv.compile(schema);
 
 let failures = 0;
 const pages = fs
@@ -29,10 +24,11 @@ for (const name of pages) {
     failures += 1;
     continue;
   }
-  if (!validate(data)) {
+  const errors = pageContentErrors(data, name.replace(/\.json$/, ''));
+  if (errors.length) {
     failures += 1;
-    for (const err of validate.errors) {
-      console.error(`✗ content/${name}${err.instancePath || ''} ${err.message}`);
+    for (const { path: errPath, message } of errors) {
+      console.error(`✗ content/${name}${errPath} ${message}`);
     }
   }
 }
