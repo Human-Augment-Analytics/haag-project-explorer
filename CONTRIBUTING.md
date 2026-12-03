@@ -62,7 +62,12 @@ make check      # validate the data files (projects, people, content)
   unpublished (404), or the directory is down, takes over 3.5 s, or sends
   invalid content. A missing header field or an empty column keeps the
   committed version of that part.
-- **GitHub Pages builds and local builds** always show the committed files.
+- **GitHub Pages builds, and local builds without `HAAG_DIRECTORY_URL`,** show the
+  committed files.
+- **Once a page is published** in the directory, editing `content/<page>.json`
+  no longer changes it on the live site: edit it in the Pages tab instead. A
+  publish or unpublish shows after the next VM build, which the directory's
+  rebuild request starts within a few minutes (or the 03:30 nightly rebuild).
 - **Build log:** one `[pages]` line per page says which source it used and why.
 - **Try it** on campus or the VPN with
   `HAAG_DIRECTORY_URL=https://directory.haag.cc.gatech.edu npm run build`.
