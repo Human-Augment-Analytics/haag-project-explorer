@@ -43,6 +43,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
   }
+  .skip-link { --navy: var(--gt-navy); }
   .gt-goldbar {
     height: 4px;
     background: var(--gt-gold);
