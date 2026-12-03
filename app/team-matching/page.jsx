@@ -20,6 +20,7 @@ export default function TeamMatchingPage() {
       />
       <Nav variant="B" />
       <Breadcrumb here="Recruitment Status" />
+      <main id="main">
       <div className="wrap">
         <h2 className="page-title">Recruitment Status</h2>
         <p className="page-desc">Team matching results are not published on the website.</p>
@@ -27,6 +28,7 @@ export default function TeamMatchingPage() {
           <p>You are being redirected to the recruitment status page.</p>
         </div>
       </div>
+      </main>
       <FooterB />
       <Redirect to="/recruitment" />
     </>

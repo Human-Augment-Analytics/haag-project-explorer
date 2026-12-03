@@ -17,6 +17,7 @@ export default function ProjectManagementPage() {
       />
       <Nav current="pm" />
       <Breadcrumb here="Project Management (Practicum)" />
+      <main id="main">
       <div className="article-grid">
         <div>
           <h2 className="h2">Learning Objectives</h2>
@@ -118,6 +119,7 @@ export default function ProjectManagementPage() {
           </div>
         </div>
       </div>
+      </main>
       <FooterA />
     </>
   );

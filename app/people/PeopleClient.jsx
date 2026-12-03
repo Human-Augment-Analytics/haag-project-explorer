@@ -81,6 +81,7 @@ export default function PeopleClient({ researchers, features }) {
         <input
           className="search-input"
           id="search"
+          aria-label="Search researchers by name or research area"
           type="text"
           placeholder="Search by name or research area…"
           value={query}
@@ -92,6 +93,7 @@ export default function PeopleClient({ researchers, features }) {
             type="button"
             className={activeRole === role ? 'chip active' : 'chip'}
             data-role={role}
+            aria-pressed={activeRole === role}
             onClick={() => setActiveRole(role)}
           >
             {label}

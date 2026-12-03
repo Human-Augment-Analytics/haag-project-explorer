@@ -17,12 +17,14 @@ export default function RecruitmentStatusPage() {
 
   return (
     <>
-      <div className="gt-topbar">
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <header className="gt-topbar">
         <span className="site-name">Human-Augmented Analytics Group</span>
         <span className="site-tag">HAAG</span>
-      </div>
+      </header>
       <div className="gt-goldbar"></div>
       <div className="wrap">
+        <main id="main">
         <h1>Recruitment Status</h1>
         <p className="subtitle">Where we currently stand in the recruitment cycle</p>
         <div id="content">
@@ -61,7 +63,8 @@ export default function RecruitmentStatusPage() {
             </div>
           ) : null}
         </div>
-        <div className="footer-tag">Georgia Institute of Technology · HAAG</div>
+        </main>
+        <footer className="footer-tag">Georgia Institute of Technology · HAAG</footer>
       </div>
     </>
   );

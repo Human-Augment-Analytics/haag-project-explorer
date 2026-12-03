@@ -19,11 +19,13 @@ export default function PeoplePage() {
       />
       <Nav current="people" />
       <Breadcrumb here="People" />
+      <main id="main">
       <div className="wrap">
         <h2 className="page-title">Researcher Directory</h2>
         <p className="page-desc">Search or filter by role and research area to find a collaborator.</p>
         <PeopleClient researchers={researchers} features={features} />
       </div>
+      </main>
       <FooterA />
     </>
   );
