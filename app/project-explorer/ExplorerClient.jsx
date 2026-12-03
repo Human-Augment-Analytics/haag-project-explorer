@@ -215,7 +215,7 @@ export default function ExplorerClient({ projects, projectStatusesEndpoint = '' 
           <div id="project-grid" className="project-grid">
             {filtered.length === 0 ? (
               <div className="empty-state">
-                <strong>No public projects match your search yet.</strong>
+                <strong>No projects match these filters.</strong>
                 <div>Try changing the filters.</div>
               </div>
             ) : (
