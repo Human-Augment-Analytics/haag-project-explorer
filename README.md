@@ -11,7 +11,7 @@ This is the template to be used to structure the metadata. For fields (such as l
 ```yaml
 id: project-id # choose a simple id for the project
 name: Project Title
-status: active      # Research status. new | active | completed | preprint | archived
+status: Active      # Proposed | New | Active | Wrapping up | Writing publication | Closed
 visibility: private # For project visibility. public | private (if not to be publicly visible at this time)
 recruiting: false # boolean - set to true if the project is currently recruiting
 faculty: # PI / Faculty

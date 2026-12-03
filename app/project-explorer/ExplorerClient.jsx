@@ -13,6 +13,11 @@
 // (CURRENT-mode) visitor. See page.css for the gate rule and PILOT.md.
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  fetchProjectStatuses,
+  overlayProjectStatuses,
+  PROJECT_STATUSES,
+} from '../../lib/project-statuses';
 
 function DetailGroup({ title, items }) {
   if (!items.length) return null;
@@ -28,7 +33,8 @@ function DetailGroup({ title, items }) {
   );
 }
 
-export default function ExplorerClient({ projects }) {
+export default function ExplorerClient({ projects, projectStatusesEndpoint = '' }) {
+  const [liveProjects, setLiveProjects] = useState(projects);
   const [selectedFaculties, setSelectedFaculties] = useState([]);
   const [selectedTags, setSelectedTags] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState('');
@@ -39,9 +45,9 @@ export default function ExplorerClient({ projects }) {
   const cardRef = useRef(null);
   const triggerRef = useRef(null);
 
-  const faculties = [...new Set(projects.flatMap((p) => p.faculty))].sort();
+  const faculties = [...new Set(liveProjects.flatMap((p) => p.faculty))].sort();
 
-  const tagPool = projects.filter(
+  const tagPool = liveProjects.filter(
     (p) =>
       (!selectedFaculties.length || p.faculty.some((f) => selectedFaculties.includes(f))) &&
       (recruitFilter === null || p.recruiting === recruitFilter) &&
@@ -49,7 +55,7 @@ export default function ExplorerClient({ projects }) {
   );
   const tags = [...new Set(tagPool.flatMap((p) => p.tags))].sort();
 
-  const filtered = projects.filter((project) => {
+  const filtered = liveProjects.filter((project) => {
     if (selectedTags.length && !project.tags.some((t) => selectedTags.includes(t))) return false;
     if (selectedFaculties.length && !project.faculty.some((f) => selectedFaculties.includes(f))) return false;
     if (recruitFilter !== null && project.recruiting !== recruitFilter) return false;
@@ -110,6 +116,30 @@ export default function ExplorerClient({ projects }) {
     </button>
   );
 
+  useEffect(() => {
+    let active = true;
+
+    if (!projectStatusesEndpoint) {
+      setLiveProjects(projects);
+      return () => {
+        active = false;
+      };
+    }
+
+    fetchProjectStatuses(projectStatusesEndpoint)
+      .then((statuses) => {
+        if (active) setLiveProjects(overlayProjectStatuses(projects, statuses));
+      })
+      .catch((error) => {
+        console.warn('Project status endpoint unavailable; using committed project statuses.', error);
+        if (active) setLiveProjects(projects);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [projectStatusesEndpoint, projects]);
+
   return (
     <>
       <div className="explorer">
@@ -137,8 +167,15 @@ export default function ExplorerClient({ projects }) {
             <div className="filter-title">Project Status</div>
             <div className="filter-list" id="status-list">
               {filterBtn(selectedStatus === '', () => setSelectedStatus(''), 'All')}
-              {filterBtn(selectedStatus === 'active', () => setSelectedStatus(selectedStatus === 'active' ? '' : 'active'), 'Active')}
-              {filterBtn(selectedStatus === 'new', () => setSelectedStatus(selectedStatus === 'new' ? '' : 'new'), 'New')}
+              {PROJECT_STATUSES.filter((status) => status !== 'Proposed').map((status) => {
+                const key = status.toLowerCase();
+                return filterBtn(
+                  selectedStatus === key,
+                  () => setSelectedStatus(selectedStatus === key ? '' : key),
+                  status,
+                  status
+                );
+              })}
             </div>
           </div>
 
@@ -155,7 +192,7 @@ export default function ExplorerClient({ projects }) {
 
         <div className="main-area">
           <p id="project-result-count" data-feature="projectResultCount" role="status" aria-live="polite">
-            Showing {filtered.length} of {projects.length} public projects
+            Showing {filtered.length} of {liveProjects.length} public projects
           </p>
           <div id="project-grid" className="project-grid">
             {filtered.length === 0 ? (

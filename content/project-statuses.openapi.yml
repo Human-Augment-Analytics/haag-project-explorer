@@ -1,0 +1,102 @@
+openapi: 3.1.0
+
+info:
+  title: HAAG project status endpoint
+  version: 0.1.0
+  summary: Read-only public lifecycle statuses for Project Explorer projects.
+  description: |
+    The directory is the source of truth for project lifecycle statuses. This
+    endpoint identifies projects by the stable `id` used in `projects/*.yml`.
+
+servers:
+  # PLACEHOLDER: replace with the final Directory origin once it is confirmed.
+  - url: https://example.invalid/api
+    description: Placeholder; replace with the final Directory origin.
+
+security: []
+
+tags:
+  - name: Projects
+    description: Public project lifecycle status data.
+
+paths:
+  /projects/statuses:
+    get:
+      tags:
+        - Projects
+      operationId: getProjectStatuses
+      summary: Get public project lifecycle statuses
+      description: |
+        Returns only projects eligible for public Project Explorer display.
+        Proposed projects should not be included in the public response.
+        The requesting website matches entries by YAML project `id`, not name.
+      security: []
+      parameters:
+        - name: updated_since
+          in: query
+          required: false
+          description: Optional cache/filter timestamp in ISO 8601 format.
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Public project lifecycle statuses.
+          headers:
+            Access-Control-Allow-Origin:
+              description: Public site origin allowed by CORS.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectStatusPayload'
+              example:
+                updated_at: '2026-11-23T12:00:00Z'
+                projects:
+                  - id: bird-behavior
+                    status: Active
+                  - id: photogrammetry
+                    status: Wrapping up
+        '404':
+          description: Endpoint or no-status resource not found. The site keeps YAML fallback statuses.
+        '5XX':
+          description: Directory unavailable. The site keeps YAML fallback statuses.
+
+components:
+  schemas:
+    ProjectStatusPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - projects
+      properties:
+        updated_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectStatus'
+    ProjectStatus:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          description: Must match the `id` field in projects/<id>.yml.
+        status:
+          type: string
+          enum:
+            - Proposed
+            - New
+            - Active
+            - Wrapping up
+            - Writing publication
+            - Closed

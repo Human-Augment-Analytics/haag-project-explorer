@@ -10,6 +10,7 @@ export const metadata = {
 
 export default function ProjectExplorerPage() {
   const projects = buildPublicProjects(getRawProjects());
+  const projectStatusesEndpoint = process.env.NEXT_PUBLIC_PROJECT_STATUSES_ENDPOINT || '';
   return (
     <>
       <UtilityBar />
@@ -26,7 +27,10 @@ export default function ProjectExplorerPage() {
           Filter by faculty, recruitment, status, and categories to explore the research conducted
           under HAAG.
         </p>
-        <ExplorerClient projects={projects} />
+        <ExplorerClient
+          projects={projects}
+          projectStatusesEndpoint={projectStatusesEndpoint}
+        />
       </main>
       <FooterA />
     </>
