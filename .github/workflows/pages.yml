@@ -2,9 +2,7 @@ name: Build and deploy site to GitHub Pages
 
 on:
   push:
-    # Pilot branch only for now. Add `main` here at cutover, once the Next.js
-    # site replaces the old root-level HTML files on the live site.
-    branches: [Sai/nextjs-pilot]
+    branches: [main, Sai/nextjs-pilot]
   workflow_dispatch:
   # The Directory sends this when a project, person, or recruitment entry is published.
   repository_dispatch:
