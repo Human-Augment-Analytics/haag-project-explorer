@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { loadContentPage, httpGetText } from '../lib/page-content.js';
+import { loadContentPage, httpGetText, MAX_RESPONSE_CHARS } from '../lib/page-content.js';
 import { pageContentErrors } from '../lib/content-schema.js';
 
 const NAME = 'faculty-affiliates';
@@ -173,6 +173,29 @@ test('the real httpGetText works against a loopback server', async () => {
     assert.equal(await load('phd-postdoc'), committed);
     assert.equal(await load('data-science-research'), committed);
     assert.equal(typeof httpGetText, 'function');
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('an answer over the size limit falls back instead of failing the build', async () => {
+  const server = http.createServer((req, res) => {
+    res.setHeader('Content-Type', 'application/json');
+    // No Content-Length, so the limit has to catch it while reading.
+    res.write('"' + 'x'.repeat(MAX_RESPONSE_CHARS) + '"');
+    res.end();
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const lines = [];
+  try {
+    const got = await loadContentPage('faculty-affiliates', {
+      env: { HAAG_DIRECTORY_URL: `http://127.0.0.1:${server.address().port}` },
+      timeoutMs: 2000, log: (line) => lines.push(line), readCommitted: () => committed,
+    });
+    assert.equal(got, committed);
+    assert.equal(lines.length, 1);
+    assert.match(lines[0], /failed: ETOOLARGE/);
   } finally {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
